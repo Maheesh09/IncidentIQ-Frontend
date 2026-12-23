@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import IntegrationsPage from "@/pages/integrations.jsx";
+import IntegrationsPage from "@/pages/integrations";
 
 export const Route = createFileRoute("/_authed/integrations")({
   head: () => ({

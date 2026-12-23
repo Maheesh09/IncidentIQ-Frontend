@@ -21,3 +21,37 @@ export type ApiKey = {
 
 /** Returned once, when the key is created. `api_key` is the raw secret. */
 export type CreatedApiKey = ApiKey & { api_key: string };
+
+/** GET /management/organisations/me */
+export type OrganisationDetails = {
+  organisation_id: string;
+  name: string;
+  log_source_type: string | null;
+  log_source_auth_mode: string | null;
+  log_source_target_project_id: string | null;
+};
+
+/** GET /management/gcp/connection-info. The snippets contain "<PROJECT_ID>". */
+export type GcpConnectionInfo = {
+  service_account_email: string;
+  role: string;
+  gcloud_command: string;
+  terraform_snippet: string;
+};
+
+export type LogSourceTestCode =
+  | "permission_denied"
+  | "project_not_found"
+  | "api_disabled"
+  | "sa_not_ready"
+  | "timeout"
+  | "invalid_filter";
+
+/** POST /management/log-source/test. Absent fields are left out of the response. */
+export type LogSourceTestResult = {
+  ok: boolean;
+  sample_count?: number;
+  code?: LogSourceTestCode;
+  message?: string;
+  fix?: string;
+};

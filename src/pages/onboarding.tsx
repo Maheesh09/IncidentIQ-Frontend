@@ -1,6 +1,7 @@
-import { Link } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 
 import { SignOutButton } from "@/components/app/sign-out-button";
+import { GcpConnect } from "@/components/gcp-connect";
 import { OrganisationStep } from "@/components/onboarding/organisation-step";
 import { StepCard } from "@/components/onboarding/step-card";
 import { Stepper } from "@/components/onboarding/stepper";
@@ -10,14 +11,18 @@ import { useMe } from "@/lib/use-me";
 
 const STEPS = ["Organisation", "Google Cloud"] as const;
 
-function GoogleCloudPlaceholder() {
+function GoogleCloudStep() {
+  const navigate = useNavigate();
+  const finish = () => navigate({ to: "/incidents" });
+
   return (
     <StepCard
       title="Connect Google Cloud"
-      description="Soon you will connect a project here without sharing a key. Until then, upload logs through the API."
+      description="Give IncidentIQ read access to your logs. You never create or share a key."
     >
-      <Button asChild className="h-12 rounded-xl">
-        <Link to="/incidents">Go to incidents</Link>
+      <GcpConnect onSaved={finish} />
+      <Button variant="ghost" className="w-fit" onClick={finish}>
+        Skip for now and upload logs yourself
       </Button>
     </StepCard>
   );
@@ -34,7 +39,7 @@ export default function OnboardingPage() {
       </SiteHeader>
       <main className="mx-auto flex w-full max-w-180 flex-col gap-space-xl px-space-md pb-space-3xl pt-28">
         <Stepper steps={STEPS} current={hasOrganisation ? 1 : 0} />
-        {hasOrganisation ? <GoogleCloudPlaceholder /> : <OrganisationStep />}
+        {hasOrganisation ? <GoogleCloudStep /> : <OrganisationStep />}
       </main>
     </div>
   );
