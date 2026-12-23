@@ -37,14 +37,6 @@ export default function IntegrationsPage() {
                   {"API Keys"}
                 </span>
               </Link>
-              <Link className={"flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-base text-body-base"} to={"/system-states"}>
-                <span className={"material-symbols-outlined text-[20px]"}>
-                  {"settings"}
-                </span>
-                <span>
-                  {"Settings"}
-                </span>
-              </Link>
             </nav>
           </div>
         </div>
