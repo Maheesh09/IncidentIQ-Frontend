@@ -10,24 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiKeysRouteImport } from './routes/api-keys'
+import { Route as AuthedRouteImport } from './routes/_authed'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
-import { Route as IntegrationsRouteImport } from './routes/integrations'
 import { Route as LoginRouteImport } from './routes/login'
-import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as SystemStatesRouteImport } from './routes/system-states'
-import { Route as IncidentsIndexRouteImport } from './routes/incidents/index'
-import { Route as IncidentsIncidentIdRouteImport } from './routes/incidents/$incidentId'
+import { Route as AuthedApiKeysRouteImport } from './routes/_authed/api-keys'
+import { Route as AuthedIntegrationsRouteImport } from './routes/_authed/integrations'
+import { Route as AuthedOnboardingRouteImport } from './routes/_authed/onboarding'
+import { Route as AuthedIncidentsIndexRouteImport } from './routes/_authed/incidents/index'
+import { Route as AuthedIncidentsIncidentIdRouteImport } from './routes/_authed/incidents/$incidentId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiKeysRoute = ApiKeysRouteImport.update({
-  id: '/api-keys',
-  path: '/api-keys',
+const AuthedRoute = AuthedRouteImport.update({
+  id: '/_authed',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
@@ -35,19 +35,9 @@ const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
   path: '/forgot-password',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IntegrationsRoute = IntegrationsRouteImport.update({
-  id: '/integrations',
-  path: '/integrations',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OnboardingRoute = OnboardingRouteImport.update({
-  id: '/onboarding',
-  path: '/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SignupRoute = SignupRouteImport.update({
@@ -60,104 +50,118 @@ const SystemStatesRoute = SystemStatesRouteImport.update({
   path: '/system-states',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IncidentsIndexRoute = IncidentsIndexRouteImport.update({
+const AuthedApiKeysRoute = AuthedApiKeysRouteImport.update({
+  id: '/api-keys',
+  path: '/api-keys',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedIntegrationsRoute = AuthedIntegrationsRouteImport.update({
+  id: '/integrations',
+  path: '/integrations',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedOnboardingRoute = AuthedOnboardingRouteImport.update({
+  id: '/onboarding',
+  path: '/onboarding',
+  getParentRoute: () => AuthedRoute,
+} as any)
+const AuthedIncidentsIndexRoute = AuthedIncidentsIndexRouteImport.update({
   id: '/incidents/',
   path: '/incidents/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthedRoute,
 } as any)
-const IncidentsIncidentIdRoute = IncidentsIncidentIdRouteImport.update({
-  id: '/incidents/$incidentId',
-  path: '/incidents/$incidentId',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const AuthedIncidentsIncidentIdRoute =
+  AuthedIncidentsIncidentIdRouteImport.update({
+    id: '/incidents/$incidentId',
+    path: '/incidents/$incidentId',
+    getParentRoute: () => AuthedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/api-keys': typeof ApiKeysRoute
   '/forgot-password': typeof ForgotPasswordRoute
-  '/integrations': typeof IntegrationsRoute
   '/login': typeof LoginRoute
-  '/onboarding': typeof OnboardingRoute
   '/signup': typeof SignupRoute
   '/system-states': typeof SystemStatesRoute
-  '/incidents/$incidentId': typeof IncidentsIncidentIdRoute
-  '/incidents/': typeof IncidentsIndexRoute
+  '/api-keys': typeof AuthedApiKeysRoute
+  '/integrations': typeof AuthedIntegrationsRoute
+  '/onboarding': typeof AuthedOnboardingRoute
+  '/incidents/$incidentId': typeof AuthedIncidentsIncidentIdRoute
+  '/incidents/': typeof AuthedIncidentsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/api-keys': typeof ApiKeysRoute
   '/forgot-password': typeof ForgotPasswordRoute
-  '/integrations': typeof IntegrationsRoute
   '/login': typeof LoginRoute
-  '/onboarding': typeof OnboardingRoute
   '/signup': typeof SignupRoute
   '/system-states': typeof SystemStatesRoute
-  '/incidents/$incidentId': typeof IncidentsIncidentIdRoute
-  '/incidents': typeof IncidentsIndexRoute
+  '/api-keys': typeof AuthedApiKeysRoute
+  '/integrations': typeof AuthedIntegrationsRoute
+  '/onboarding': typeof AuthedOnboardingRoute
+  '/incidents/$incidentId': typeof AuthedIncidentsIncidentIdRoute
+  '/incidents': typeof AuthedIncidentsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/api-keys': typeof ApiKeysRoute
+  '/_authed': typeof AuthedRouteWithChildren
   '/forgot-password': typeof ForgotPasswordRoute
-  '/integrations': typeof IntegrationsRoute
   '/login': typeof LoginRoute
-  '/onboarding': typeof OnboardingRoute
   '/signup': typeof SignupRoute
   '/system-states': typeof SystemStatesRoute
-  '/incidents/$incidentId': typeof IncidentsIncidentIdRoute
-  '/incidents/': typeof IncidentsIndexRoute
+  '/_authed/api-keys': typeof AuthedApiKeysRoute
+  '/_authed/integrations': typeof AuthedIntegrationsRoute
+  '/_authed/onboarding': typeof AuthedOnboardingRoute
+  '/_authed/incidents/$incidentId': typeof AuthedIncidentsIncidentIdRoute
+  '/_authed/incidents/': typeof AuthedIncidentsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/api-keys'
     | '/forgot-password'
-    | '/integrations'
     | '/login'
-    | '/onboarding'
     | '/signup'
     | '/system-states'
+    | '/api-keys'
+    | '/integrations'
+    | '/onboarding'
     | '/incidents/$incidentId'
     | '/incidents/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/api-keys'
     | '/forgot-password'
-    | '/integrations'
     | '/login'
-    | '/onboarding'
     | '/signup'
     | '/system-states'
+    | '/api-keys'
+    | '/integrations'
+    | '/onboarding'
     | '/incidents/$incidentId'
     | '/incidents'
   id:
     | '__root__'
     | '/'
-    | '/api-keys'
+    | '/_authed'
     | '/forgot-password'
-    | '/integrations'
     | '/login'
-    | '/onboarding'
     | '/signup'
     | '/system-states'
-    | '/incidents/$incidentId'
-    | '/incidents/'
+    | '/_authed/api-keys'
+    | '/_authed/integrations'
+    | '/_authed/onboarding'
+    | '/_authed/incidents/$incidentId'
+    | '/_authed/incidents/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ApiKeysRoute: typeof ApiKeysRoute
+  AuthedRoute: typeof AuthedRouteWithChildren
   ForgotPasswordRoute: typeof ForgotPasswordRoute
-  IntegrationsRoute: typeof IntegrationsRoute
   LoginRoute: typeof LoginRoute
-  OnboardingRoute: typeof OnboardingRoute
   SignupRoute: typeof SignupRoute
   SystemStatesRoute: typeof SystemStatesRoute
-  IncidentsIncidentIdRoute: typeof IncidentsIncidentIdRoute
-  IncidentsIndexRoute: typeof IncidentsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -169,11 +173,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api-keys': {
-      id: '/api-keys'
-      path: '/api-keys'
-      fullPath: '/api-keys'
-      preLoaderRoute: typeof ApiKeysRouteImport
+    '/_authed': {
+      id: '/_authed'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forgot-password': {
@@ -183,25 +187,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ForgotPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/integrations': {
-      id: '/integrations'
-      path: '/integrations'
-      fullPath: '/integrations'
-      preLoaderRoute: typeof IntegrationsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/onboarding': {
-      id: '/onboarding'
-      path: '/onboarding'
-      fullPath: '/onboarding'
-      preLoaderRoute: typeof OnboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/signup': {
@@ -218,34 +208,70 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SystemStatesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/incidents/': {
-      id: '/incidents/'
+    '/_authed/api-keys': {
+      id: '/_authed/api-keys'
+      path: '/api-keys'
+      fullPath: '/api-keys'
+      preLoaderRoute: typeof AuthedApiKeysRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/integrations': {
+      id: '/_authed/integrations'
+      path: '/integrations'
+      fullPath: '/integrations'
+      preLoaderRoute: typeof AuthedIntegrationsRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/onboarding': {
+      id: '/_authed/onboarding'
+      path: '/onboarding'
+      fullPath: '/onboarding'
+      preLoaderRoute: typeof AuthedOnboardingRouteImport
+      parentRoute: typeof AuthedRoute
+    }
+    '/_authed/incidents/': {
+      id: '/_authed/incidents/'
       path: '/incidents'
       fullPath: '/incidents/'
-      preLoaderRoute: typeof IncidentsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthedIncidentsIndexRouteImport
+      parentRoute: typeof AuthedRoute
     }
-    '/incidents/$incidentId': {
-      id: '/incidents/$incidentId'
+    '/_authed/incidents/$incidentId': {
+      id: '/_authed/incidents/$incidentId'
       path: '/incidents/$incidentId'
       fullPath: '/incidents/$incidentId'
-      preLoaderRoute: typeof IncidentsIncidentIdRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthedIncidentsIncidentIdRouteImport
+      parentRoute: typeof AuthedRoute
     }
   }
 }
 
+interface AuthedRouteChildren {
+  AuthedApiKeysRoute: typeof AuthedApiKeysRoute
+  AuthedIntegrationsRoute: typeof AuthedIntegrationsRoute
+  AuthedOnboardingRoute: typeof AuthedOnboardingRoute
+  AuthedIncidentsIncidentIdRoute: typeof AuthedIncidentsIncidentIdRoute
+  AuthedIncidentsIndexRoute: typeof AuthedIncidentsIndexRoute
+}
+
+const AuthedRouteChildren: AuthedRouteChildren = {
+  AuthedApiKeysRoute: AuthedApiKeysRoute,
+  AuthedIntegrationsRoute: AuthedIntegrationsRoute,
+  AuthedOnboardingRoute: AuthedOnboardingRoute,
+  AuthedIncidentsIncidentIdRoute: AuthedIncidentsIncidentIdRoute,
+  AuthedIncidentsIndexRoute: AuthedIncidentsIndexRoute,
+}
+
+const AuthedRouteWithChildren =
+  AuthedRoute._addFileChildren(AuthedRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ApiKeysRoute: ApiKeysRoute,
+  AuthedRoute: AuthedRouteWithChildren,
   ForgotPasswordRoute: ForgotPasswordRoute,
-  IntegrationsRoute: IntegrationsRoute,
   LoginRoute: LoginRoute,
-  OnboardingRoute: OnboardingRoute,
   SignupRoute: SignupRoute,
   SystemStatesRoute: SystemStatesRoute,
-  IncidentsIncidentIdRoute: IncidentsIncidentIdRoute,
-  IncidentsIndexRoute: IncidentsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

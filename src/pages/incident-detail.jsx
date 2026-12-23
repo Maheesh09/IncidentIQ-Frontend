@@ -1,115 +1,11 @@
+import { AppShell } from "@/components/app/app-shell";
 import { Link } from "@tanstack/react-router";
 
 export default function IncidentDetailPage({ incidentId = "INC-8492" }) {
   const displayIncidentId = incidentId.toUpperCase();
 
   return (
-    <div className="min-h-screen bg-background text-on-background">
-      <aside className={"fixed left-0 top-0 h-screen w-60 bg-surface-dim z-50 flex flex-col justify-between shadow-[0_1px_8px_rgba(0,0,0,0.4)]"}>
-        <div className={"flex flex-col"}>
-          <div className={"h-16 px-space-lg flex items-center gap-space-sm"}>
-            <img alt={"Brand logo. - Primary color: #6e4aff - Font: inter - Mode: dark - Roundness: rounded-md"} className={"h-8 w-auto object-contain"} src={"/logo.svg"} />
-            <span className={"font-headline-sm text-headline-sm text-on-surface tracking-tight font-bold"}>
-              {"IncidentIQ"}
-            </span>
-          </div>
-          <div className={"px-space-md py-space-sm"}>
-            <nav className={"flex flex-col gap-space-xxs"} data-active-classes={"bg-surface-container-low text-on-surface font-semibold relative before:content-[''] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-primary-container before:rounded-r"}>
-              <Link aria-current={"page"} className={"flex items-center gap-space-sm px-space-md py-space-sm rounded transition-colors bg-surface-container-low text-on-surface font-semibold relative before:content-[''] before:absolute before:left-0 before:top-0 before:bottom-0 before:w-1 before:bg-primary-container before:rounded-r"} to={"/incidents"}>
-                <span className={"material-symbols-outlined text-[20px]"}>
-                  {"emergency_home"}
-                </span>
-                <span>
-                  {"Incidents"}
-                </span>
-              </Link>
-              <Link className={"flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-base text-body-base"} to={"/integrations"}>
-                <span className={"material-symbols-outlined text-[20px]"}>
-                  {"hub"}
-                </span>
-                <span>
-                  {"Integrations"}
-                </span>
-              </Link>
-              <Link className={"flex items-center gap-space-sm px-space-md py-space-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-base text-body-base"} to={"/api-keys"}>
-                <span className={"material-symbols-outlined text-[20px]"}>
-                  {"key"}
-                </span>
-                <span>
-                  {"API Keys"}
-                </span>
-              </Link>
-            </nav>
-          </div>
-        </div>
-        <div className={"p-space-md flex flex-col gap-space-sm bg-surface-container-lowest"}>
-          <div className={"flex items-center justify-between px-space-xs"}>
-            <span className={"font-mono-badge text-mono-badge text-on-surface-variant uppercase tracking-wider"}>
-              {"Cluster Status"}
-            </span>
-            <span className={"flex items-center gap-1.5 font-mono-badge text-mono-badge text-tertiary"}>
-              <span className={"inline-block w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"}></span>
-              {"connected"}
-            </span>
-          </div>
-          <div className={"flex items-center gap-space-sm p-space-xs rounded bg-surface-container-low"}>
-            <div className={"w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-mono-base text-mono-base font-bold"}>
-              {"ER"}
-            </div>
-            <div className={"flex flex-col min-w-0 flex-1"}>
-              <span className={"font-body-sm text-body-sm font-semibold text-on-surface truncate"}>
-                {"Elena Rostova"}
-              </span>
-              <span className={"font-body-sm text-[11px] leading-3.5 text-on-surface-variant truncate"}>
-                {"Global Payments Infra"}
-              </span>
-            </div>
-          </div>
-        </div>
-      </aside>
-      <div className={"pl-60 min-h-screen flex flex-col"}>
-        <header className={"fixed top-0 left-60 right-0 h-16 bg-surface-dim/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.3)] z-40 flex items-center justify-between px-space-xl"}>
-          <div className={"flex items-center gap-space-md"}>
-            <div className={"flex items-center gap-space-xs font-mono-base text-mono-base text-on-surface-variant"}>
-              <span className={"hover:text-on-surface cursor-pointer"}>
-                {"Platform"}
-              </span>
-              <span className={"text-outline"}>
-                {"/"}
-              </span>
-              <span className={"text-on-surface font-semibold"}>
-                {"Overview"}
-              </span>
-            </div>
-            <div className={"flex items-center gap-space-xs px-space-sm py-1 rounded-full bg-surface-container-high"}>
-              <span className={"inline-block w-2 h-2 rounded-full bg-tertiary"}></span>
-              <span className={"font-mono-badge text-mono-badge text-on-surface"}>
-                {"All systems operational"}
-              </span>
-            </div>
-          </div>
-          <div className={"flex items-center gap-space-md"}>
-            <div className={"px-space-sm py-1 rounded-full bg-surface-container-low font-mono-badge text-mono-badge text-on-surface-variant"}>
-              {"production-us-east-1"}
-            </div>
-            <button className={"flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"}>
-              <span className={"material-symbols-outlined text-[20px]"}>
-                {"notifications"}
-              </span>
-            </button>
-            <button className={"flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"}>
-              <span className={"material-symbols-outlined text-[20px]"}>
-                {"terminal"}
-              </span>
-            </button>
-            <div className={"w-8 h-8 rounded-full bg-primary flex items-center justify-center"}>
-              <span className={"material-symbols-outlined text-on-primary text-[18px]"}>
-                {"person"}
-              </span>
-            </div>
-          </div>
-        </header>
-        <main className={"relative pt-16 bg-surface-container-lowest min-h-screen px-space-xl py-space-xl"}>
+    <AppShell>
           <div className={"flex flex-col w-full max-w-340 mx-auto pb-space-3xl gap-space-xl"}>
             <div className={"flex flex-wrap items-center justify-between gap-space-md pt-space-xs"}>
               <div className={"flex items-center gap-space-xs font-mono-base text-mono-base text-on-surface-variant"}>
@@ -830,8 +726,6 @@ export default function IncidentDetailPage({ incidentId = "INC-8492" }) {
               </div>
             </div>
           </div>
-        </main>
-      </div>
-    </div>
+    </AppShell>
   );
 }

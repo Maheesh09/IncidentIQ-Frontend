@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import OnboardingPage from "@/pages/onboarding.jsx";
 
-export const Route = createFileRoute("/onboarding")({
+export const Route = createFileRoute("/_authed/onboarding")({
   head: () => ({
     meta: [
       { title: "Connect Google Cloud — IncidentIQ" },
