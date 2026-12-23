@@ -7,10 +7,13 @@ import {
 
 import { api, type ApiRequestBody, type ApiRequestOptions } from "./api";
 
+/** Includes `getToken`, which is forwarded to every request the hook makes. */
+type HookRequestOptions = Omit<ApiRequestOptions, "method" | "body">;
+
 type ApiQueryOptions<TData> = Omit<UseQueryOptions<TData>, "queryKey" | "queryFn"> & {
   path: string;
   queryKey: readonly unknown[];
-  request?: Omit<ApiRequestOptions, "method" | "body">;
+  request?: HookRequestOptions;
 };
 
 export function useApiQuery<TData>({
@@ -22,7 +25,7 @@ export function useApiQuery<TData>({
   return useQuery({
     ...options,
     queryKey,
-    queryFn: () => api.get<TData>(path, request),
+    queryFn: ({ signal }) => api.get<TData>(path, { ...request, signal }),
   });
 }
 
@@ -32,7 +35,7 @@ type ApiMutationOptions<TData, TVariables> = Omit<
 > & {
   path: string;
   method?: "POST" | "PUT" | "PATCH" | "DELETE";
-  request?: Omit<ApiRequestOptions, "method" | "body">;
+  request?: HookRequestOptions;
 };
 
 export function useApiMutation<TData, TVariables extends ApiRequestBody = ApiRequestBody>({

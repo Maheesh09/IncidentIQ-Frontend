@@ -4,7 +4,7 @@ import { EmptyState, ErrorState, PageSkeleton } from "@/components/states";
 import { Button } from "@/components/ui/button";
 import { ApiError } from "@/lib/api";
 
-const SAMPLE_ERROR = new ApiError(503, { message: "The analysis service is unavailable." });
+const SAMPLE_ERROR = new ApiError(503, { detail: "The analysis service is unavailable." });
 
 function Example({ name, children }: Readonly<{ name: string; children: ReactNode }>) {
   return (
