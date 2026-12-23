@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 
@@ -36,7 +37,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: Readonly<{ error: Error; reset: () => void }>) {
+function ErrorComponent({ error, reset }: Readonly<ErrorComponentProps>) {
   console.error(error);
   const router = useRouter();
   return (

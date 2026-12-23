@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const MIN_PASSWORD_LENGTH = 12;
 
-const email = z.string().trim().email("Enter a valid email address.");
+const email = z.string().trim().pipe(z.email("Enter a valid email address."));
 
 export const loginSchema = z.object({
   email,
