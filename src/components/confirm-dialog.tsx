@@ -19,6 +19,8 @@ type ConfirmDialogProps = Readonly<{
   description: string;
   confirmLabel: string;
   onConfirm: () => void;
+  /** Extra choices shown above the buttons. */
+  children?: ReactNode;
 }>;
 
 /** Asks before an action that cannot be undone. */
@@ -28,6 +30,7 @@ export function ConfirmDialog({
   description,
   confirmLabel,
   onConfirm,
+  children,
 }: ConfirmDialogProps) {
   return (
     <AlertDialog>
@@ -37,6 +40,7 @@ export function ConfirmDialog({
           <AlertDialogTitle>{title}</AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
+        {children}
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction

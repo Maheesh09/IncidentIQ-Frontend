@@ -3,8 +3,8 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
-import { CopyButton } from "@/components/copy-button";
 import { Icon } from "@/components/icon";
+import { OneTimeSecret } from "@/components/one-time-secret";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -82,26 +82,6 @@ function KeyForm({ error, isPending, onSubmit }: KeyFormProps) {
   );
 }
 
-function NewKey({ rawKey, onDone }: Readonly<{ rawKey: string; onDone: () => void }>) {
-  return (
-    <div className="flex min-w-0 flex-col gap-space-md">
-      <p className="flex items-start gap-space-xs rounded-lg bg-error-container/30 p-space-sm font-body-sm text-body-sm text-on-error-container">
-        <Icon name="warning" className="text-[18px]" />
-        Copy this key now. It cannot be shown again.
-      </p>
-      <div className="flex items-center gap-space-sm rounded-lg bg-surface-container-low p-space-sm">
-        <code className="min-w-0 flex-1 select-all break-all font-mono-code text-mono-code">
-          {rawKey}
-        </code>
-        <CopyButton value={rawKey} label="API key" />
-      </div>
-      <DialogFooter>
-        <Button onClick={onDone}>I have saved it</Button>
-      </DialogFooter>
-    </div>
-  );
-}
-
 export function CreateKeyDialog() {
   const [isOpen, setIsOpen] = useState(false);
   const { data: createdKey, error, isPending, mutate, reset } = useCreateApiKey();
@@ -134,7 +114,12 @@ export function CreateKeyDialog() {
           </DialogDescription>
         </DialogHeader>
         {createdKey ? (
-          <NewKey rawKey={createdKey.api_key} onDone={() => handleOpenChange(false)} />
+          <>
+            <OneTimeSecret label="API key" value={createdKey.api_key} />
+            <DialogFooter>
+              <Button onClick={() => handleOpenChange(false)}>I have saved it</Button>
+            </DialogFooter>
+          </>
         ) : (
           <KeyForm error={error} isPending={isPending} onSubmit={(values) => mutate(values)} />
         )}

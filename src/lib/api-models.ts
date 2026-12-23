@@ -29,6 +29,7 @@ export type OrganisationDetails = {
   log_source_type: string | null;
   log_source_auth_mode: string | null;
   log_source_target_project_id: string | null;
+  default_github_repo_url: string | null;
 };
 
 /** GET /management/gcp/connection-info. The snippets contain "<PROJECT_ID>". */
@@ -54,4 +55,26 @@ export type LogSourceTestResult = {
   code?: LogSourceTestCode;
   message?: string;
   fix?: string;
+};
+
+/** GET /management/ingest. Never contains the token itself. */
+export type IngestSettings = {
+  ingest_url: string;
+  username: string;
+  has_token: boolean;
+  token_prefix: string | null;
+  created_at: string | null;
+  last_used_at: string | null;
+};
+
+/** Returned once, when the token is rotated. `token` is the raw secret. */
+export type RotatedIngestToken = {
+  token: string;
+  token_prefix: string;
+  created_at: string;
+  /** null when the previous token was revoked at once. */
+  previous_token_valid_until: string | null;
+  ingest_url: string;
+  username: string;
+  gcloud_command: string;
 };
