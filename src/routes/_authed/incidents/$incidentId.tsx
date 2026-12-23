@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import IncidentDetailPage from "@/pages/incident-detail.jsx";
 
-export const Route = createFileRoute("/incidents/$incidentId")({
+export const Route = createFileRoute("/_authed/incidents/$incidentId")({
   head: () => ({
     meta: [
       { title: "Incident Root Cause Analysis — IncidentIQ" },

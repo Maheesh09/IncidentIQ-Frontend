@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import ApiKeysPage from "@/pages/api-keys.jsx";
 
-export const Route = createFileRoute("/api-keys")({
+export const Route = createFileRoute("/_authed/api-keys")({
   head: () => ({
     meta: [
       { title: "API Keys — IncidentIQ" },

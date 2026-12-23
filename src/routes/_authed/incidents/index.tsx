@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import IncidentsPage from "@/pages/incidents.jsx";
 
-export const Route = createFileRoute("/incidents/")({
+export const Route = createFileRoute("/_authed/incidents/")({
   head: () => ({
     meta: [
       { title: "Incidents — IncidentIQ" },
