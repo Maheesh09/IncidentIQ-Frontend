@@ -1,4 +1,6 @@
 import { AppShell } from "@/components/app/app-shell";
+import { AlertIngestSection } from "@/components/integrations/alert-ingest-section";
+import { DefaultRepositorySection } from "@/components/integrations/default-repository-section";
 import { GcpSection } from "@/components/integrations/gcp-section";
 import { PageHeader } from "@/components/page-header";
 import { ErrorState, PageSkeleton } from "@/components/states";
@@ -9,7 +11,13 @@ function IntegrationSections() {
 
   if (isPending) return <PageSkeleton label="Loading integrations" />;
   if (!organisation) return <ErrorState error={error} onRetry={refetch} />;
-  return <GcpSection organisation={organisation} />;
+  return (
+    <>
+      <GcpSection organisation={organisation} />
+      <AlertIngestSection />
+      <DefaultRepositorySection organisation={organisation} />
+    </>
+  );
 }
 
 export default function IntegrationsPage() {
