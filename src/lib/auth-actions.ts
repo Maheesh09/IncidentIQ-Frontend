@@ -63,6 +63,8 @@ export async function resendVerificationEmail(): Promise<void> {
 export async function refreshEmailVerification(): Promise<void> {
   const { currentUser } = requireAuth();
   if (!currentUser) return;
+  // The token first: reload() already updates the page, and from then on the
+  // backend must see a token that says the address is verified.
+  await currentUser.getIdToken(true);
   await currentUser.reload();
-  if (currentUser.emailVerified) await currentUser.getIdToken(true);
 }

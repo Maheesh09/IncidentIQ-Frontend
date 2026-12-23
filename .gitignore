@@ -35,3 +35,9 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# Playwright
+playwright-report
+test-results
+__pycache__
+*-debug.log
