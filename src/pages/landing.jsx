@@ -596,12 +596,12 @@ export default function LandingPage() {
                   </Link>
                 </li>
                 <li className={"text-on-surface-variant hover:text-on-surface transition-colors"}>
-                  <Link to={"/system-states"} className={""}>
+                  <Link to={"/"} className={""}>
                     {"Status"}
                   </Link>
                 </li>
                 <li className={"text-on-surface-variant hover:text-on-surface transition-colors"}>
-                  <Link to={"/system-states"} className={""}>
+                  <Link to={"/"} className={""}>
                     {"Security overview"}
                   </Link>
                 </li>

@@ -1,26 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
-import SystemStatesPage from "@/pages/system-states.jsx";
+import { createFileRoute, notFound } from "@tanstack/react-router";
+
+import SystemStatesPage from "@/pages/system-states";
 
 export const Route = createFileRoute("/system-states")({
+  // Design reference only: production answers 404.
+  beforeLoad: () => {
+    if (!import.meta.env.DEV) throw notFound();
+  },
   head: () => ({
-    meta: [
-      { title: "System States — IncidentIQ" },
-      {
-        name: "description",
-        content: "Empty, error, degraded and processing views across IncidentIQ dashboards.",
-      },
-      { property: "og:title", content: "System States — IncidentIQ" },
-      {
-        property: "og:description",
-        content: "Empty, error, degraded and processing views across IncidentIQ dashboards.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
+    meta: [{ title: "System states — IncidentIQ" }, { name: "robots", content: "noindex" }],
   }),
-  component: Page,
+  component: SystemStatesPage,
 });
-
-function Page() {
-  return <SystemStatesPage />;
-}

@@ -405,12 +405,12 @@ export default function SignupPage() {
                   </a>
                 </li>
                 <li className={"text-on-surface-variant hover:text-on-surface transition-colors"}>
-                  <a href={"/system-states"}>
+                  <a href={"/"}>
                     {"Status"}
                   </a>
                 </li>
                 <li className={"text-on-surface-variant hover:text-on-surface transition-colors"}>
-                  <a href={"/system-states"}>
+                  <a href={"/"}>
                     {"Security overview"}
                   </a>
                 </li>
