@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Build for production with `npm run build`.
+Build for production with `npm run build`, then serve the result with `npm start`. Merging to `master` deploys to Cloud Run, see [docs/deploy.md](docs/deploy.md).
 
 ## API types
 
