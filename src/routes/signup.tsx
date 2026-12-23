@@ -1,7 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import SignupPage from "@/pages/signup.jsx";
+import { parseRedirectSearch } from "@/lib/safe-redirect";
+import SignupPage from "@/pages/signup";
 
 export const Route = createFileRoute("/signup")({
+  validateSearch: parseRedirectSearch,
   head: () => ({
     meta: [
       { title: "Create your IncidentIQ account" },
@@ -22,5 +24,6 @@ export const Route = createFileRoute("/signup")({
 });
 
 function Page() {
-  return <SignupPage />;
+  const { redirect } = Route.useSearch();
+  return <SignupPage redirect={redirect} />;
 }
