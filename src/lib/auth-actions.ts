@@ -50,3 +50,19 @@ export async function requestPasswordReset(email: string): Promise<void> {
     console.warn("Password reset request was not accepted");
   }
 }
+
+export async function resendVerificationEmail(): Promise<void> {
+  const { currentUser } = requireAuth();
+  if (currentUser) await sendEmailVerification(currentUser);
+}
+
+/**
+ * Picks up a verification done in another tab. The backend reads the verified
+ * flag from the token, so a new token is needed as well as the new profile.
+ */
+export async function refreshEmailVerification(): Promise<void> {
+  const { currentUser } = requireAuth();
+  if (!currentUser) return;
+  await currentUser.reload();
+  if (currentUser.emailVerified) await currentUser.getIdToken(true);
+}
