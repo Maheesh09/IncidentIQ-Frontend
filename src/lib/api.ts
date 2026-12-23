@@ -1,5 +1,5 @@
 /** Resolves the caller's bearer token, or null when nobody is signed in. */
-export type GetToken = () => Promise<string | null>;
+export type GetToken = (options?: { forceRefresh?: boolean }) => Promise<string | null>;
 
 /** A raw fetch body, or a plain object that is sent as JSON. */
 export type ApiRequestBody = BodyInit | object | null | undefined;
@@ -87,39 +87,42 @@ async function parseBody(response: Response): Promise<unknown> {
   return response.text();
 }
 
+function encodeBody(body: ApiRequestBody, headers: Headers): BodyInit | null {
+  if (body === null || body === undefined) return null;
+
+  const isRawBody =
+    typeof body !== "object" ||
+    body instanceof Blob ||
+    body instanceof FormData ||
+    body instanceof URLSearchParams;
+  if (isRawBody) return body as BodyInit;
+
+  if (!headers.has("content-type")) headers.set("content-type", "application/json");
+  return JSON.stringify(body);
+}
+
 export async function apiFetch<TResponse>(
   path: string,
   options: ApiRequestOptions = {},
 ): Promise<TResponse> {
   const { body, headers, query, getToken, skipAuth, ...requestInit } = options;
   const requestHeaders = new Headers(headers);
-  let requestBody: BodyInit | null = null;
-
-  if (body !== null && body !== undefined) {
-    if (
-      typeof body === "object" &&
-      !(body instanceof Blob) &&
-      !(body instanceof FormData) &&
-      !(body instanceof URLSearchParams)
-    ) {
-      requestBody = JSON.stringify(body);
-      if (!requestHeaders.has("content-type"))
-        requestHeaders.set("content-type", "application/json");
-    } else {
-      requestBody = body as BodyInit;
-    }
-  }
-
-  if (!skipAuth && getToken) {
-    const token = await getToken();
+  const requestBody = encodeBody(body, requestHeaders);
+  const url = buildUrl(path, query);
+  const send = async (token: string | null) => {
     if (token) requestHeaders.set("authorization", `Bearer ${token}`);
+    return fetch(url, { ...requestInit, body: requestBody, headers: requestHeaders });
+  };
+
+  const readToken = skipAuth ? undefined : getToken;
+  let response = await send((await readToken?.()) ?? null);
+
+  // The token may have been revoked or expired early: retry once with a new one.
+  if (response.status === 401 && readToken) {
+    const freshToken = await readToken({ forceRefresh: true });
+    if (freshToken) response = await send(freshToken);
   }
 
-  const response = await fetch(buildUrl(path, query), {
-    ...requestInit,
-    body: requestBody,
-    headers: requestHeaders,
-  });
   const responseBody = await parseBody(response);
 
   if (!response.ok) throw new ApiError(response.status, responseBody);
