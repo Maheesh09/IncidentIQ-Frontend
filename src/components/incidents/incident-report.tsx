@@ -6,6 +6,7 @@ import type { RcaReport } from "@/lib/api-models";
 import { formatDuration } from "@/lib/format";
 
 import { CommitList } from "./commit-list";
+import { FeedbackSection } from "./feedback-section";
 import { HypothesisList } from "./hypothesis-list";
 import { useIncidentReport } from "./use-incident";
 
@@ -50,6 +51,7 @@ function Report({ report }: Readonly<{ report: RcaReport }>) {
           <HypothesisList hypotheses={root_causes} />
         </SectionCard>
       )}
+      {root_causes.length > 0 && <FeedbackSection report={report} />}
       {report.immediate_fix && (
         <SectionCard title="Immediate fix" description="Check it before you run it in production.">
           <Text>{report.immediate_fix}</Text>
