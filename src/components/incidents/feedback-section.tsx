@@ -27,7 +27,7 @@ function Choice({ value, label }: Readonly<{ value: string; label: string }>) {
       <FormControl>
         <RadioGroupItem value={value} className="mt-0.5" />
       </FormControl>
-      <FormLabel className="break-words font-normal text-on-surface">{label}</FormLabel>
+      <FormLabel className="wrap-anywhere font-normal text-on-surface">{label}</FormLabel>
     </FormItem>
   );
 }
@@ -107,7 +107,7 @@ function FeedbackSummary({ feedback, hypotheses }: FeedbackSummaryProps) {
   const confirmed = hypotheses.find(({ rank }) => rank === hypothesis_rank);
 
   return (
-    <p className="whitespace-pre-line break-words font-body-base text-body-base text-on-surface">
+    <p className="whitespace-pre-line wrap-anywhere font-body-base text-body-base text-on-surface">
       {verdict === "confirmed" ? confirmed?.root_cause : actual_cause}
     </p>
   );

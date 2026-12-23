@@ -14,7 +14,7 @@ function HypothesisCard({ hypothesis }: Readonly<{ hypothesis: Hypothesis }>) {
           {formatPercent(confidence)} confidence
         </span>
       </div>
-      <h3 className="break-words font-headline-sm text-headline-sm text-on-surface">
+      <h3 className="wrap-anywhere font-headline-sm text-headline-sm text-on-surface">
         {root_cause}
       </h3>
       {evidence.length > 0 && (
@@ -22,7 +22,7 @@ function HypothesisCard({ hypothesis }: Readonly<{ hypothesis: Hypothesis }>) {
           <h4 className="font-body-sm text-body-sm font-semibold text-on-surface">Evidence</h4>
           <ul className="flex list-disc flex-col gap-space-xxs pl-space-md font-body-sm text-body-sm text-on-surface-variant">
             {evidence.map((item, index) => (
-              <li key={index} className="break-words">
+              <li key={index} className="wrap-anywhere">
                 {item}
               </li>
             ))}
@@ -30,7 +30,7 @@ function HypothesisCard({ hypothesis }: Readonly<{ hypothesis: Hypothesis }>) {
         </div>
       )}
       {reasoning && (
-        <p className="whitespace-pre-line break-words font-body-sm text-body-sm text-on-surface-variant">
+        <p className="whitespace-pre-line wrap-anywhere font-body-sm text-body-sm text-on-surface-variant">
           {reasoning}
         </p>
       )}
