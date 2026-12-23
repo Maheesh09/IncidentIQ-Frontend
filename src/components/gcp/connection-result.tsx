@@ -1,8 +1,8 @@
 import { CodeBlock } from "@/components/code-block";
-import type { LogSourceTestCode, LogSourceTestResult } from "@/lib/api-models";
+import type { LogSourceTestResult } from "@/lib/api-models";
 
 /** For these codes `fix` is a command to run. For the others it is a sentence. */
-const CODES_WITH_COMMAND: ReadonlySet<LogSourceTestCode | undefined> = new Set([
+const CODES_WITH_COMMAND: ReadonlySet<LogSourceTestResult["code"]> = new Set([
   "permission_denied",
   "api_disabled",
 ] as const);

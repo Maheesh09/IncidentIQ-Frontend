@@ -55,7 +55,7 @@ function ConnectForm({ info, currentProjectId, onSaved }: ConnectFormProps) {
 
   const handleSave = form.handleSubmit((values) => {
     save.mutate(
-      { ...toTestBody(values), source_type: "gcp_logging", auth_mode: "impersonation" },
+      { ...toTestBody(values), source_type: "gcp", auth_mode: "impersonation" },
       {
         onSuccess: () => {
           toast.success(`Connected to ${values.projectId}.`);

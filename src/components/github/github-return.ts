@@ -1,8 +1,7 @@
-/** What the backend needs to finish an installation. The code works only once. */
-export type InstallationProof = { code: string; installation_id: number; state: string };
+import type { GithubInstallationProof } from "@/lib/api-models";
 
 export type GithubReturn =
-  { status: "confirm"; proof: InstallationProof } | { status: "error"; message: string };
+  { status: "confirm"; proof: GithubInstallationProof } | { status: "error"; message: string };
 
 const CONNECT_AGAIN = "GitHub could not be connected. Please connect again.";
 
@@ -13,7 +12,7 @@ const REASONS: Readonly<Record<string, string>> = {
     "A GitHub organisation owner must approve the installation first. Connect again after that.",
 };
 
-function readProof(hash: string): InstallationProof | null {
+function readProof(hash: string): GithubInstallationProof | null {
   const params = new URLSearchParams(hash.replace(/^#/, ""));
   const code = params.get("code");
   const state = params.get("state");

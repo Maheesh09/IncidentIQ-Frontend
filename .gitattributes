@@ -10,3 +10,6 @@
 *.webp binary
 *.woff binary
 *.woff2 binary
+
+# Generated, so GitHub folds it in pull requests
+src/lib/api-types.ts linguist-generated=true

@@ -16,7 +16,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { ApiError } from "@/lib/api";
 import { useApiMutation } from "@/lib/api-hooks";
-import type { Me } from "@/lib/api-models";
+import type { Me, NewOrganisation } from "@/lib/api-models";
 import { useAuth } from "@/lib/auth-context";
 import { getErrorMessage } from "@/lib/error-message";
 
@@ -48,7 +48,7 @@ export function OrganisationStep() {
   });
 
   // The next step appears once /me returns the organisation.
-  const createOrganisation = useApiMutation<Me, OrganisationValues>({
+  const createOrganisation = useApiMutation<Me, NewOrganisation>({
     path: "/me/organisation",
     onSuccess: refreshMe,
     onError: async (error) => {

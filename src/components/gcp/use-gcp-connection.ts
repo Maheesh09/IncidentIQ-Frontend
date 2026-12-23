@@ -1,15 +1,17 @@
 import { useQueryClient } from "@tanstack/react-query";
 
 import { useApiMutation, useApiQuery } from "@/lib/api-hooks";
-import type { GcpConnectionInfo, LogSourceTestResult } from "@/lib/api-models";
+import type {
+  GcpConnectionInfo,
+  LogSourceTest,
+  LogSourceTestResult,
+  NewLogSource,
+} from "@/lib/api-models";
 import { ORGANISATION_QUERY_KEY } from "@/lib/use-organisation";
 
 import type { GcpConnectionValues } from "./gcp-schema";
 
-type TestBody = { target_project_id: string; log_filter?: string };
-type SaveBody = TestBody & { source_type: "gcp_logging"; auth_mode: "impersonation" };
-
-export function toTestBody({ projectId, logFilter }: GcpConnectionValues): TestBody {
+export function toTestBody({ projectId, logFilter }: GcpConnectionValues): LogSourceTest {
   return { target_project_id: projectId, ...(logFilter && { log_filter: logFilter }) };
 }
 
@@ -22,13 +24,15 @@ export function useGcpConnectionInfo() {
 }
 
 export function useTestLogSource() {
-  return useApiMutation<LogSourceTestResult, TestBody>({ path: "/management/log-source/test" });
+  return useApiMutation<LogSourceTestResult, LogSourceTest>({
+    path: "/management/log-source/test",
+  });
 }
 
 export function useSaveLogSource() {
   const queryClient = useQueryClient();
 
-  return useApiMutation<unknown, SaveBody>({
+  return useApiMutation<unknown, NewLogSource>({
     path: "/management/log-source",
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ORGANISATION_QUERY_KEY }),
   });
