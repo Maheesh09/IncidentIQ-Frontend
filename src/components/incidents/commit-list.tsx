@@ -16,7 +16,7 @@ export function CommitList({ commits }: Readonly<{ commits: readonly Commit[] }>
             <ExternalLink href={url} className="font-mono-code text-tertiary hover:underline">
               {sha.slice(0, SHORT_SHA_LENGTH)}
             </ExternalLink>
-            <span className="line-clamp-2 break-words text-on-surface">{message}</span>
+            <span className="line-clamp-2 wrap-anywhere text-on-surface">{message}</span>
           </span>
           <span className="text-on-surface-variant">
             {author}, {formatDateTime(timestamp)}

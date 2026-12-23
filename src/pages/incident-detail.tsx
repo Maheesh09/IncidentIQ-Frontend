@@ -34,7 +34,7 @@ function NoReport({ title, reason }: NoReportProps) {
       className="flex flex-col gap-space-xs rounded-xl border border-error/30 bg-error-container/20 p-space-lg"
     >
       <h2 className="font-headline-sm text-headline-sm text-error">{title}</h2>
-      <p className="break-words font-body-base text-body-base text-on-surface">
+      <p className="wrap-anywhere font-body-base text-body-base text-on-surface">
         {reason ?? "No reason was given."}
       </p>
     </section>

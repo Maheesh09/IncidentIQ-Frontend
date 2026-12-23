@@ -14,7 +14,7 @@ function Notes({ notes }: Readonly<{ notes: readonly string[] }>) {
   return (
     <div className="flex flex-col gap-space-xxs rounded-lg border border-outline-variant p-space-sm font-body-sm text-body-sm text-on-surface-variant">
       {notes.map((note) => (
-        <p key={note} className="break-words">
+        <p key={note} className="wrap-anywhere">
           {note}
         </p>
       ))}
@@ -27,7 +27,7 @@ function Notes({ notes }: Readonly<{ notes: readonly string[] }>) {
 
 function Text({ children }: Readonly<{ children: string }>) {
   return (
-    <p className="whitespace-pre-line break-words font-body-base text-body-base text-on-surface">
+    <p className="whitespace-pre-line wrap-anywhere font-body-base text-body-base text-on-surface">
       {children}
     </p>
   );
@@ -71,7 +71,7 @@ function Report({ report }: Readonly<{ report: RcaReport }>) {
         <SectionCard title="Timeline" description="What happened, in order.">
           <ol className="flex flex-col gap-space-xs border-l border-outline-variant pl-space-md font-body-sm text-body-sm text-on-surface">
             {timeline.map((entry, index) => (
-              <li key={index} className="break-words">
+              <li key={index} className="wrap-anywhere">
                 {entry}
               </li>
             ))}

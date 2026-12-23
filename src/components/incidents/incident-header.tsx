@@ -39,7 +39,7 @@ export function IncidentHeader({ incident }: Readonly<{ incident: IncidentDetail
         <IncidentStatusBadge status={status} />
         <TriggerBadge trigger={triggered_by} />
       </div>
-      <h1 className="whitespace-pre-line break-words font-headline-md text-headline-md text-on-surface">
+      <h1 className="whitespace-pre-line wrap-anywhere font-headline-md text-headline-md text-on-surface">
         {description}
       </h1>
       <dl className="flex flex-wrap gap-x-space-lg gap-y-space-xxs font-body-sm text-body-sm">
