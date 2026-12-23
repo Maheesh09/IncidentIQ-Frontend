@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 
+import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/auth-context";
 
 import appCss from "../styles.css?url";
@@ -135,6 +136,7 @@ function RootComponent() {
       <AuthProvider>
         <Outlet />
       </AuthProvider>
+      <Toaster theme="dark" />
     </QueryClientProvider>
   );
 }
