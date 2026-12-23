@@ -57,6 +57,10 @@ export class ApiError extends Error {
   }
 }
 
+export function hasStatus(error: unknown, status: number): boolean {
+  return error instanceof ApiError && error.status === status;
+}
+
 function getBaseUrl(): string {
   const value = import.meta.env.VITE_API_BASE_URL?.trim() ?? "";
 

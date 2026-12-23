@@ -14,7 +14,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { ApiError } from "@/lib/api";
+import { hasStatus } from "@/lib/api";
 import { useApiMutation } from "@/lib/api-hooks";
 import type { Me, NewOrganisation } from "@/lib/api-models";
 import { useAuth } from "@/lib/auth-context";
@@ -33,9 +33,6 @@ const organisationSchema = z.object({
 });
 
 type OrganisationValues = z.infer<typeof organisationSchema>;
-
-const hasStatus = (error: unknown, status: number) =>
-  error instanceof ApiError && error.status === status;
 
 export function OrganisationStep() {
   const { user } = useAuth();

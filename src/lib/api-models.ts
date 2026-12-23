@@ -38,6 +38,7 @@ export type GithubInstallationProof = Schemas["ConnectInstallationRequest"];
 
 export type IncidentDetails = Schemas["IncidentStatusResponse"];
 export type RcaReport = Schemas["RCAReportResponse"];
+export type Commit = Schemas["CommitSummary"];
 export type Hypothesis = Schemas["HypothesisSchema"];
 export type HypothesisFeedback = Schemas["FeedbackRequest"];
 
