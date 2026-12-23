@@ -1,5 +1,5 @@
 # .github/workflows/ci.yml
-# Lint, type check and production build on every pull request.
+# Lint, type check, unit tests and production build on every pull request.
 name: CI
 
 on:
@@ -39,6 +39,9 @@ jobs:
 
       - name: Type check
         run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
 
       - name: Production build
         env:
