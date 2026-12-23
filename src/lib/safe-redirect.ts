@@ -4,7 +4,8 @@ const PLACEHOLDER_ORIGIN = "https://incidentiq.invalid";
 const AUTH_PATHS = new Set(["/login", "/signup", "/forgot-password"]);
 
 /**
- * Returns `value` as an in-app path, or null if it could leave the site.
+ * Returns `value` as an in-app path without its fragment, or null if it could
+ * leave the site.
  * Prevents open redirects such as /login?redirect=//evil.com.
  */
 export function toSafeRedirect(value: unknown): string | null {
@@ -16,7 +17,8 @@ export function toSafeRedirect(value: unknown): string | null {
   const url = new URL(value, PLACEHOLDER_ORIGIN);
   if (url.origin !== PLACEHOLDER_ORIGIN || AUTH_PATHS.has(url.pathname)) return null;
 
-  return url.pathname + url.search + url.hash;
+  // The fragment can hold a one-time code from GitHub, which must not be kept.
+  return url.pathname + url.search;
 }
 
 export type RedirectSearch = { redirect?: string | undefined };

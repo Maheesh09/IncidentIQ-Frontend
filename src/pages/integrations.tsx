@@ -2,6 +2,7 @@ import { AppShell } from "@/components/app/app-shell";
 import { AlertIngestSection } from "@/components/integrations/alert-ingest-section";
 import { DefaultRepositorySection } from "@/components/integrations/default-repository-section";
 import { GcpSection } from "@/components/integrations/gcp-section";
+import { GithubSection } from "@/components/integrations/github-section";
 import { PageHeader } from "@/components/page-header";
 import { ErrorState, PageSkeleton } from "@/components/states";
 import { useOrganisation } from "@/lib/use-organisation";
@@ -15,6 +16,7 @@ function IntegrationSections() {
     <>
       <GcpSection organisation={organisation} />
       <AlertIngestSection />
+      <GithubSection />
       <DefaultRepositorySection organisation={organisation} />
     </>
   );

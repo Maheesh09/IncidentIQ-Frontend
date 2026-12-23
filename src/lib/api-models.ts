@@ -78,3 +78,13 @@ export type RotatedIngestToken = {
   username: string;
   gcloud_command: string;
 };
+
+export type GithubInstallation = {
+  installation_id: number;
+  account_login: string;
+  account_type: string;
+  repository_selection: "all" | "selected";
+  suspended: boolean;
+  created_at: string;
+  manage_url: string;
+};
