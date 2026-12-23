@@ -65,9 +65,7 @@ export interface paths {
      * Upload Logs
      * @description Upload a raw log file for an existing incident.
      *
-     *     Stores the log content on the incident record, updates status
-     *     to 'processing', and triggers the LangGraph pipeline as a
-     *     background task.
+     *     Starts the analysis. The incident waits as 'queued' until it begins.
      */
     post: operations["upload_logs_incidents__incident_id__logs_post"];
     delete?: never;
@@ -841,7 +839,7 @@ export interface components {
        * Status
        * @enum {string}
        */
-      status: "pending" | "processing" | "completed" | "failed" | "skipped";
+      status: "pending" | "queued" | "processing" | "completed" | "failed" | "skipped";
       /** Current Agent */
       current_agent: string | null;
       /** Agents Completed */
@@ -871,7 +869,7 @@ export interface components {
        * Status
        * @enum {string}
        */
-      status: "pending" | "processing" | "completed" | "failed" | "skipped";
+      status: "pending" | "queued" | "processing" | "completed" | "failed" | "skipped";
       /**
        * Triggered By
        * @enum {string}
@@ -1387,7 +1385,7 @@ export interface operations {
       query?: {
         limit?: number;
         cursor?: string | null;
-        status?: ("pending" | "processing" | "completed" | "failed" | "skipped") | null;
+        status?: ("pending" | "queued" | "processing" | "completed" | "failed" | "skipped") | null;
         triggered_by?: ("manual" | "alert") | null;
       };
       header?: never;
@@ -1461,7 +1459,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Too many analyses are running, try again later */
+      /** @description The analysis cannot start right now, try again later */
       503: {
         headers: {
           [name: string]: unknown;
@@ -1531,7 +1529,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Too many analyses are running, try again later */
+      /** @description The analysis cannot start right now, try again later */
       503: {
         headers: {
           [name: string]: unknown;
