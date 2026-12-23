@@ -12,3 +12,10 @@ const PERCENT = new Intl.NumberFormat(undefined, { style: "percent" });
 export function formatPercent(share: number): string {
   return PERCENT.format(share);
 }
+
+/** Formats a number of seconds as "42s" or "3m 5s". */
+export function formatDuration(totalSeconds: number): string {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = Math.floor(totalSeconds % 60);
+  return minutes > 0 ? `${minutes}m ${seconds}s` : `${seconds}s`;
+}
