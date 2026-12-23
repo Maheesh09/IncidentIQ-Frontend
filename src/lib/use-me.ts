@@ -13,3 +13,8 @@ export function useMe() {
     staleTime: 60_000,
   });
 }
+
+/** For hiding controls only. The backend enforces the role on every request. */
+export function useIsOwner(): boolean {
+  return useMe().data?.user.role === "owner";
+}

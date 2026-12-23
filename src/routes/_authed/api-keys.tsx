@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import ApiKeysPage from "@/pages/api-keys.jsx";
+import ApiKeysPage from "@/pages/api-keys";
 
 export const Route = createFileRoute("/_authed/api-keys")({
   head: () => ({

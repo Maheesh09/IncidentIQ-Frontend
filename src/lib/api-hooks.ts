@@ -59,7 +59,8 @@ type ApiMutationOptions<TData, TVariables> = Omit<
   UseMutationOptions<TData, Error, TVariables>,
   "mutationFn"
 > & {
-  path: string;
+  /** A function when the URL depends on the variables, e.g. DELETE /api-keys/{id}. */
+  path: string | ((variables: TVariables) => string);
   method?: "POST" | "PUT" | "PATCH" | "DELETE";
   request?: HookRequestOptions;
 };
@@ -75,7 +76,7 @@ export function useApiMutation<TData, TVariables extends ApiRequestBody = ApiReq
   return useMutation({
     ...options,
     mutationFn: (variables: TVariables) =>
-      apiFetch<TData>(path, {
+      apiFetch<TData>(typeof path === "function" ? path(variables) : path, {
         ...request,
         body: method === "DELETE" ? undefined : variables,
         method,
