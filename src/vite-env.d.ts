@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  /** Backend base URL, e.g. https://api.example.com. Defaults to "/api". */
+  /** Backend base URL, e.g. https://api.example.com. Required, must be absolute. */
   readonly VITE_API_BASE_URL?: string;
 
   /** Firebase web app config (public identifiers). See .env.example. */

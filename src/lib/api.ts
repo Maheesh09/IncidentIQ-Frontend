@@ -1,5 +1,5 @@
-export type AuthTokenProvider = () =>
-  string | null | undefined | Promise<string | null | undefined>;
+/** Resolves the caller's bearer token, or null when nobody is signed in. */
+export type GetToken = () => Promise<string | null>;
 
 /** A raw fetch body, or a plain object that is sent as JSON. */
 export type ApiRequestBody = BodyInit | object | null | undefined;
@@ -8,47 +8,70 @@ export type ApiRequestOptions = Omit<RequestInit, "body" | "headers"> & {
   body?: ApiRequestBody;
   headers?: HeadersInit;
   query?: Record<string, string | number | boolean | null | undefined>;
+  getToken?: GetToken | undefined;
   skipAuth?: boolean;
 };
 
-export type ApiErrorBody = {
-  message?: string;
-  error?: string;
-  code?: string;
-  details?: unknown;
+/** One entry of the `detail` list FastAPI sends with a 422. */
+export type ValidationIssue = {
+  loc: (string | number)[];
+  msg: string;
+  type: string;
 };
 
+function readDetail(body: unknown): unknown {
+  return typeof body === "object" && body !== null && "detail" in body ? body.detail : undefined;
+}
+
+function isValidationIssue(value: unknown): value is ValidationIssue {
+  return (
+    typeof value === "object" && value !== null && "msg" in value && typeof value.msg === "string"
+  );
+}
+
+function describeFailure(status: number, detail: unknown): string {
+  if (typeof detail === "string" && detail) return detail;
+
+  if (Array.isArray(detail)) {
+    const messages = detail
+      .filter(isValidationIssue)
+      .map((issue) => issue.msg.replace(/^Value error, /, ""));
+    if (messages.length > 0) return messages.join(". ");
+  }
+
+  return `Request failed with status ${status}`;
+}
+
+/** A non-2xx answer from the backend. `message` is safe to show to the user. */
 export class ApiError extends Error {
   readonly status: number;
-  readonly code: string | undefined;
+  /** FastAPI's raw `detail`: a string, or a ValidationIssue list for a 422. */
   readonly details: unknown;
 
-  constructor(status: number, body: ApiErrorBody | string | null) {
-    const message =
-      typeof body === "string"
-        ? body
-        : (body?.message ?? body?.error ?? `Request failed with status ${status}`);
-    super(message);
+  constructor(status: number, body: unknown) {
+    const detail = readDetail(body);
+    super(describeFailure(status, detail));
     this.name = "ApiError";
     this.status = status;
-    this.code = typeof body === "string" ? undefined : body?.code;
-    this.details = typeof body === "string" ? undefined : body?.details;
+    this.details = detail;
   }
 }
 
-let authTokenProvider: AuthTokenProvider | undefined;
+function getBaseUrl(): string {
+  const value = import.meta.env.VITE_API_BASE_URL?.trim() ?? "";
 
-export function setAuthTokenProvider(provider: AuthTokenProvider | undefined) {
-  authTokenProvider = provider;
+  if (!/^https?:\/\//i.test(value) || !URL.canParse(value)) {
+    throw new Error(
+      `VITE_API_BASE_URL must be an absolute http(s) URL, for example http://localhost:8000. Got: "${value}"`,
+    );
+  }
+
+  return value.replace(/\/$/, "");
 }
 
-function getBaseUrl() {
-  return (import.meta.env.VITE_API_BASE_URL ?? "/api").replace(/\/$/, "");
-}
-
-function buildUrl(path: string, query?: ApiRequestOptions["query"]) {
+function buildUrl(path: string, query?: ApiRequestOptions["query"]): URL {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  const url = new URL(`${getBaseUrl()}${normalizedPath}`, window.location.origin);
+  const url = new URL(getBaseUrl() + normalizedPath);
 
   Object.entries(query ?? {}).forEach(([key, value]) => {
     if (value !== null && value !== undefined) url.searchParams.set(key, String(value));
@@ -68,7 +91,7 @@ export async function apiFetch<TResponse>(
   path: string,
   options: ApiRequestOptions = {},
 ): Promise<TResponse> {
-  const { body, headers, query, skipAuth, ...requestInit } = options;
+  const { body, headers, query, getToken, skipAuth, ...requestInit } = options;
   const requestHeaders = new Headers(headers);
   let requestBody: BodyInit | null = null;
 
@@ -87,8 +110,8 @@ export async function apiFetch<TResponse>(
     }
   }
 
-  if (!skipAuth && authTokenProvider) {
-    const token = await authTokenProvider();
+  if (!skipAuth && getToken) {
+    const token = await getToken();
     if (token) requestHeaders.set("authorization", `Bearer ${token}`);
   }
 
@@ -99,9 +122,7 @@ export async function apiFetch<TResponse>(
   });
   const responseBody = await parseBody(response);
 
-  if (!response.ok) {
-    throw new ApiError(response.status, responseBody as ApiErrorBody | string | null);
-  }
+  if (!response.ok) throw new ApiError(response.status, responseBody);
 
   return responseBody as TResponse;
 }
