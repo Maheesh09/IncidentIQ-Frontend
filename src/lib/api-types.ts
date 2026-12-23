@@ -24,14 +24,18 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
-  "/incidents/": {
+  "/incidents": {
     parameters: {
       query?: never;
       header?: never;
       path?: never;
       cookie?: never;
     };
-    get?: never;
+    /**
+     * List Incidents
+     * @description List the organisation's incidents, newest first.
+     */
+    get: operations["list_incidents_incidents_get"];
     put?: never;
     /**
      * Create Incident
@@ -41,7 +45,7 @@ export interface paths {
      *     If org has a non-manual log source, pipeline starts immediately.
      *     The caller uses GET /incidents/{id} to poll for progress.
      */
-    post: operations["create_incident_incidents__post"];
+    post: operations["create_incident_incidents_post"];
     delete?: never;
     options?: never;
     head?: never;
@@ -61,9 +65,7 @@ export interface paths {
      * Upload Logs
      * @description Upload a raw log file for an existing incident.
      *
-     *     Stores the log content on the incident record, updates status
-     *     to 'processing', and triggers the LangGraph pipeline as a
-     *     background task.
+     *     Starts the analysis. The incident waits as 'queued' until it begins.
      */
     post: operations["upload_logs_incidents__incident_id__logs_post"];
     delete?: never;
@@ -580,7 +582,10 @@ export interface components {
       name: string;
       /** Key Prefix */
       key_prefix: string;
-      /** Created At */
+      /**
+       * Created At
+       * Format: date-time
+       */
       created_at: string;
       /** Last Used At */
       last_used_at: string | null;
@@ -606,6 +611,25 @@ export interface components {
        * Format: binary
        */
       file: string;
+    };
+    /**
+     * CommitSummary
+     * @description A commit that was made shortly before the incident.
+     */
+    CommitSummary: {
+      /** Sha */
+      sha: string;
+      /** Message */
+      message: string;
+      /** Author */
+      author: string;
+      /**
+       * Timestamp
+       * Format: date-time
+       */
+      timestamp: string;
+      /** Url */
+      url: string;
     };
     /**
      * ConnectInstallationRequest
@@ -642,7 +666,10 @@ export interface components {
       name: string;
       /** Key Prefix */
       key_prefix: string;
-      /** Created At */
+      /**
+       * Created At
+       * Format: date-time
+       */
       created_at: string;
       /** Last Used At */
       last_used_at: string | null;
@@ -740,6 +767,16 @@ export interface components {
       /** Reasoning */
       reasoning: string;
     };
+    /** IncidentListResponse */
+    IncidentListResponse: {
+      /** Items */
+      items: components["schemas"]["IncidentSummary"][];
+      /**
+       * Next Cursor
+       * @description Pass it as cursor to get the next page. Null on the last page
+       */
+      next_cursor: string | null;
+    };
     /**
      * IncidentRequest
      * @description Request body for creating a new incident.
@@ -784,8 +821,25 @@ export interface components {
     IncidentStatusResponse: {
       /** Incident Id */
       incident_id: string;
-      /** Status */
-      status: string;
+      /** Description */
+      description: string;
+      /** Github Repo Url */
+      github_repo_url: string | null;
+      /**
+       * Reported At
+       * Format: date-time
+       */
+      reported_at: string;
+      /**
+       * Triggered By
+       * @enum {string}
+       */
+      triggered_by: "manual" | "alert";
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "pending" | "queued" | "processing" | "completed" | "failed" | "skipped";
       /** Current Agent */
       current_agent: string | null;
       /** Agents Completed */
@@ -798,6 +852,45 @@ export interface components {
       elapsed_seconds: number | null;
       /** Error Message */
       error_message?: string | null;
+    };
+    /**
+     * IncidentSummary
+     * @description One row of the incident list.
+     */
+    IncidentSummary: {
+      /** Id */
+      id: string;
+      /**
+       * Description
+       * @description At most the first 200 characters
+       */
+      description: string;
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "pending" | "queued" | "processing" | "completed" | "failed" | "skipped";
+      /**
+       * Triggered By
+       * @enum {string}
+       */
+      triggered_by: "manual" | "alert";
+      /**
+       * Reported At
+       * Format: date-time
+       */
+      reported_at: string;
+      /**
+       * Created At
+       * Format: date-time
+       */
+      created_at: string;
+      /** Completed At */
+      completed_at: string | null;
+      /** Top Hypothesis Title */
+      top_hypothesis_title: string | null;
+      /** Top Hypothesis Confidence */
+      top_hypothesis_confidence: number | null;
     };
     /**
      * IngestSettingsResponse
@@ -1114,7 +1207,10 @@ export interface components {
       pagerduty_last_status?: string | null;
       /** Default Github Repo Url */
       default_github_repo_url?: string | null;
-      /** Created At */
+      /**
+       * Created At
+       * Format: date-time
+       */
       created_at: string;
     };
     /**
@@ -1144,7 +1240,10 @@ export interface components {
       immediate_fix: string | null;
       /** Prevention Note */
       prevention_note: string | null;
-      /** Generated At */
+      /**
+       * Generated At
+       * Format: date-time
+       */
       generated_at: string;
       /** Analysis Duration Seconds */
       analysis_duration_seconds: number | null;
@@ -1153,6 +1252,9 @@ export interface components {
        * @description Parts of the analysis that were skipped, and why
        */
       notes?: string[];
+      /** Commits */
+      commits?: components["schemas"]["CommitSummary"][];
+      feedback?: components["schemas"]["SubmittedFeedback"] | null;
     };
     /**
      * RotateIngestTokenRequest
@@ -1188,6 +1290,18 @@ export interface components {
       username: string;
       /** Gcloud Command */
       gcloud_command: string;
+    };
+    /** SubmittedFeedback */
+    SubmittedFeedback: {
+      /** Hypothesis Rank */
+      hypothesis_rank: number;
+      /**
+       * Verdict
+       * @enum {string}
+       */
+      verdict: "confirmed" | "rejected";
+      /** Actual Cause */
+      actual_cause: string | null;
     };
     /**
      * UpdateOrganisationRequest
@@ -1266,7 +1380,48 @@ export interface operations {
       };
     };
   };
-  create_incident_incidents__post: {
+  list_incidents_incidents_get: {
+    parameters: {
+      query?: {
+        limit?: number;
+        cursor?: string | null;
+        status?: ("pending" | "queued" | "processing" | "completed" | "failed" | "skipped") | null;
+        triggered_by?: ("manual" | "alert") | null;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["IncidentListResponse"];
+        };
+      };
+      /** @description The cursor is not valid */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  create_incident_incidents_post: {
     parameters: {
       query?: never;
       header?: never;
@@ -1304,7 +1459,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Too many analyses are running, try again later */
+      /** @description The analysis cannot start right now, try again later */
       503: {
         headers: {
           [name: string]: unknown;
@@ -1374,7 +1529,7 @@ export interface operations {
         };
         content?: never;
       };
-      /** @description Too many analyses are running, try again later */
+      /** @description The analysis cannot start right now, try again later */
       503: {
         headers: {
           [name: string]: unknown;
