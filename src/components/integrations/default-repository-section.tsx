@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useApiMutation } from "@/lib/api-hooks";
-import type { OrganisationDetails } from "@/lib/api-models";
+import type { OrganisationDetails, OrganisationUpdate } from "@/lib/api-models";
 import { getErrorMessage } from "@/lib/error-message";
 import { useIsOwner } from "@/lib/use-me";
 import { ORGANISATION_QUERY_KEY } from "@/lib/use-organisation";
@@ -29,7 +29,7 @@ function RepositoryForm({ currentUrl }: Readonly<{ currentUrl: string | null }>)
     defaultValues: { url: currentUrl ?? "" },
   });
 
-  const update = useApiMutation<unknown, { default_github_repo_url: string | null }>({
+  const update = useApiMutation<unknown, OrganisationUpdate>({
     path: "/management/organisation",
     method: "PATCH",
     onSuccess: () => {
@@ -83,7 +83,7 @@ export function DefaultRepositorySection({
   organisation,
 }: Readonly<{ organisation: OrganisationDetails }>) {
   const isOwner = useIsOwner();
-  const url = organisation.default_github_repo_url;
+  const url = organisation.default_github_repo_url ?? null;
 
   return (
     <SectionCard

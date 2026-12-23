@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "gen:api": "openapi-typescript http://localhost:8000/openapi.json --output src/lib/api-types.ts && prettier --write src/lib/api-types.ts"
   },
   "overrides": {
     "rolldown": "1.2.1"
@@ -88,6 +89,7 @@
     "jsdom": "^31.3.0",
     "nitro": "3.0.260603-beta",
     "node-html-parser": "^9.0.3",
+    "openapi-typescript": "^7.13.0",
     "prettier": "^3.7.3",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.56.1",

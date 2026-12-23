@@ -1,7 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 
 import { useApiMutation, useApiQuery } from "@/lib/api-hooks";
-import type { ApiKey, CreatedApiKey } from "@/lib/api-models";
+import type { ApiKey, CreatedApiKey, NewApiKey } from "@/lib/api-models";
 
 const PATH = "/management/api-keys";
 const QUERY_KEY = ["api-keys"] as const;
@@ -13,7 +13,7 @@ export function useApiKeys() {
 export function useCreateApiKey() {
   const queryClient = useQueryClient();
 
-  return useApiMutation<CreatedApiKey, { name: string }>({
+  return useApiMutation<CreatedApiKey, NewApiKey>({
     path: PATH,
     // The response holds the raw key: drop it as soon as the dialog lets go of it.
     gcTime: 0,

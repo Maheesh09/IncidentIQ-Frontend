@@ -3,16 +3,22 @@ import { useEffect } from "react";
 import { toast } from "sonner";
 
 import { useApiMutation, useApiQuery } from "@/lib/api-hooks";
-import type { GithubInstallation } from "@/lib/api-models";
+import type {
+  DisconnectedGithub,
+  GithubInstallation,
+  GithubInstallationProof,
+  GithubInstallations,
+  InstallGithubUrl,
+} from "@/lib/api-models";
 import { getErrorMessage } from "@/lib/error-message";
 
-import { parseGithubReturn, type InstallationProof } from "./github-return";
+import { parseGithubReturn } from "./github-return";
 
 const INSTALLATIONS_PATH = "/management/github/installations";
 const QUERY_KEY = ["github"] as const;
 
 export function useGithubInstallations() {
-  return useApiQuery<{ installations: GithubInstallation[] }>({
+  return useApiQuery<GithubInstallations>({
     path: "/management/github",
     queryKey: QUERY_KEY,
   });
@@ -20,7 +26,7 @@ export function useGithubInstallations() {
 
 /** Sends the user to GitHub to install the App. */
 export function useConnectGithub() {
-  return useApiMutation<{ url: string }>({
+  return useApiMutation<InstallGithubUrl>({
     path: "/management/github/install-url",
     onSuccess: ({ url }) => window.location.assign(url),
     onError: (error) => toast.error(getErrorMessage(error)),
@@ -30,7 +36,7 @@ export function useConnectGithub() {
 export function useDisconnectGithub() {
   const queryClient = useQueryClient();
 
-  return useApiMutation<{ manage_url: string }, { installation_id: number }>({
+  return useApiMutation<DisconnectedGithub, Pick<GithubInstallation, "installation_id">>({
     path: ({ installation_id }) => `${INSTALLATIONS_PATH}/${installation_id}`,
     method: "DELETE",
     onSuccess: () => queryClient.invalidateQueries({ queryKey: QUERY_KEY }),
@@ -45,7 +51,7 @@ export function useDisconnectGithub() {
  */
 export function useFinishGithubInstallation(): { isPending: boolean } {
   const queryClient = useQueryClient();
-  const { isPending, mutate } = useApiMutation<GithubInstallation, InstallationProof>({
+  const { isPending, mutate } = useApiMutation<GithubInstallation, GithubInstallationProof>({
     path: INSTALLATIONS_PATH,
     gcTime: 0,
     onSuccess: async ({ account_login }) => {

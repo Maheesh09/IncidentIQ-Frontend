@@ -10,3 +10,7 @@ npm run dev
 ```
 
 Build for production with `npm run build`.
+
+## API types
+
+`src/lib/api-types.ts` is generated from the backend's OpenAPI schema. After a backend change, start the backend on port 8000 and run `npm run gen:api`, then `npm run typecheck` to see what the change breaks. Import types from `src/lib/api-models.ts`, which gives them short names.
