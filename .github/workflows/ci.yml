@@ -53,3 +53,36 @@ jobs:
           VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
           VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
         run: npm run build
+
+  image:
+    name: Production image
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Build Docker image
+        env:
+          # The image is only tested here and never published, so placeholders are enough.
+          VITE_API_BASE_URL: https://api.example.invalid
+          VITE_FIREBASE_API_KEY: placeholder
+          VITE_FIREBASE_AUTH_DOMAIN: placeholder.example.invalid
+          VITE_FIREBASE_PROJECT_ID: placeholder
+          VITE_FIREBASE_APP_ID: placeholder
+        run: ./scripts/build-image.sh incidentiq-web:ci
+
+      - name: Check that it serves pages
+        run: |
+          docker run --detach --name web --read-only --publish 8080:8080 incidentiq-web:ci
+          curl --silent --fail --retry 10 --retry-all-errors --retry-delay 1 \
+            http://localhost:8080/login | grep --quiet "Sign in to IncidentIQ"
+
+      - name: Scan image for vulnerabilities
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: incidentiq-web:ci
+          format: table
+          exit-code: "1"
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
