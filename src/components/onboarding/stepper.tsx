@@ -30,7 +30,7 @@ export function Stepper({ steps, current }: StepperProps) {
             )}
             <span
               className={cn(
-                "relative flex h-8 w-8 items-center justify-center rounded-full border-2 bg-surface-container-low font-mono-badge text-mono-badge",
+                "relative z-10 flex h-8 w-8 items-center justify-center rounded-full border-2 bg-surface-container-low font-mono-badge text-mono-badge",
                 isDone || isCurrent
                   ? "border-primary-container text-on-surface"
                   : "border-surface-container-high text-outline",
