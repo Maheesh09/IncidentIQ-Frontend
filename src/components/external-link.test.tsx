@@ -1,7 +1,9 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
 
 import { ExternalLink } from "./external-link";
+
+afterEach(cleanup);
 
 describe("ExternalLink", () => {
   it("links to an https address without giving it access to this page", () => {
