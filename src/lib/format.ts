@@ -5,3 +5,10 @@ export function formatDateTime(iso: string): string {
   const date = new Date(iso);
   return Number.isNaN(date.getTime()) ? iso : DATE_TIME.format(date);
 }
+
+const PERCENT = new Intl.NumberFormat(undefined, { style: "percent" });
+
+/** Formats a share between 0 and 1, such as a hypothesis confidence. */
+export function formatPercent(share: number): string {
+  return PERCENT.format(share);
+}

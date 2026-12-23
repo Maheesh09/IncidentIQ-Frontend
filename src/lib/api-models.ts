@@ -40,3 +40,8 @@ export type IncidentDetails = Schemas["IncidentStatusResponse"];
 export type RcaReport = Schemas["RCAReportResponse"];
 export type Hypothesis = Schemas["HypothesisSchema"];
 export type HypothesisFeedback = Schemas["FeedbackRequest"];
+
+export type IncidentSummary = Schemas["IncidentSummary"];
+export type IncidentStatus = IncidentSummary["status"];
+export type IncidentTrigger = IncidentSummary["triggered_by"];
+export type IncidentPage = Schemas["IncidentListResponse"];
